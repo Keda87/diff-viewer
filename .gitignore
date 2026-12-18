@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+DiffViewer.app/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.DS_Store
+*.swp
