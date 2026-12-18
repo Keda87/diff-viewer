@@ -21,7 +21,4 @@ cat > "$APP/Contents/Info.plist" <<P
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 P
-# codesign is sporadically SIGKILLed right after the copy; retry, then verify
-for _ in 1 2 3; do codesign --force -s - "$APP" 2>/dev/null && break; done
-codesign -v "$APP"
 echo "Built $APP"

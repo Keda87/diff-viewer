@@ -70,7 +70,7 @@ struct ContentView: View {
         let r = buildRows(a, b, mode)
         rows = r.rows
         let maxNum = r.rows.reduce(0) { max($0, $1.ln ?? 0, $1.rn ?? 0) }
-        gutter = CGFloat(max(2, String(maxNum).count)) * 8 + 12
+        gutter = CGFloat(max(2, String(maxNum).count)) * 9 + 16
         stats = r.changed > 0 ? "\(r.changed) baris beda" : "Identik ✓"
     }
 
@@ -118,6 +118,8 @@ struct RowView: View {
     func side(_ n: Int?, _ t: AttributedString?, _ tint: Color) -> some View {
         HStack(alignment: .top, spacing: 0) {
             Text(n.map(String.init) ?? "")
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 6)
                 .frame(width: gutter, alignment: .trailing)
